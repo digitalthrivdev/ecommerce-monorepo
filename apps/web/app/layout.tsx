@@ -32,10 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Render against the live deployment at request time; production images build without API access.
   await headers();
-  const [website, settings, cart] = await Promise.all([
+  const [website, settings, cart, feed] = await Promise.all([
     getWebsite(),
     getSettings(),
     getCart().catch(() => ({ itemCount: 0, subtotal: "0.00" })),
+    getHomeFeed().catch(() => null),
   ]);
 
   return (
@@ -43,7 +44,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-background text-foreground antialiased">
         <BrandStyle />
         <AnnouncementBar announcement={settings.announcement} />
-        <SiteHeader website={website} cartCount={cart.itemCount} currency={settings.currency} />
+        <SiteHeader
+          website={website}
+          cartCount={cart.itemCount}
+          currency={settings.currency}
+          categoryTabs={feed?.categoryTabs ?? []}
+        />
         <main className="flex flex-1 flex-col">{children}</main>
         <SiteFooter website={website} />
       </body>

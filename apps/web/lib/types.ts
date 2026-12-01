@@ -7,6 +7,13 @@ export type PublicSettings = {
   currency: string;
   payments: { methods: ("COD" | "ONLINE")[] };
   checkout?: { requireOtp: boolean };
+  returnWindowDays?: number;
+  pricing?: {
+    shippingFee: string;
+    freeShippingThreshold: string | null;
+    codFee: string;
+    minOrderValue: string;
+  };
   announcement?: {
     enabled: boolean;
     text: string;

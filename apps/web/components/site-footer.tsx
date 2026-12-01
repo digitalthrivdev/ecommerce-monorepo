@@ -11,7 +11,7 @@ export function SiteFooter({ website }: { website: Website }) {
 
   return (
     <footer className="bg-[oklch(0.18_0.01_70)] text-white/70">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="site-shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <Link href="/" className="flex items-center gap-2.5 font-bold text-white">
             <BrandMark appName={business.appName} logoUrl={business.logoUrl} />
@@ -59,7 +59,7 @@ export function SiteFooter({ website }: { website: Website }) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="site-shell flex flex-col gap-3 py-5 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {business.name}. All rights reserved.
           </p>

@@ -32,9 +32,27 @@ export function ActionForm({
   );
 }
 
-export function SubmitButton({ children, className, disabled }: { children: ReactNode; className?: string; disabled?: boolean }) {
+export function SubmitButton({
+  children,
+  className,
+  disabled,
+  form,
+}: {
+  children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+  form?: string;
+}) {
   return (
-    <button type="submit" disabled={disabled} className={cn("inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60", className)}>
+    <button
+      type="submit"
+      form={form}
+      disabled={disabled}
+      className={cn(
+        "inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
+        className,
+      )}
+    >
       {children}
     </button>
   );

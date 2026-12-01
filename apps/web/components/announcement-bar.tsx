@@ -12,7 +12,7 @@ export function AnnouncementBar({ announcement }: { announcement?: PublicSetting
       }}
       className="relative z-50 w-full px-4 py-2 text-center text-xs font-semibold tracking-wide transition-colors"
     >
-      <p className="mx-auto max-w-6xl line-clamp-1">{announcement.text}</p>
+      <p className="site-shell line-clamp-1">{announcement.text}</p>
     </aside>
   );
 }

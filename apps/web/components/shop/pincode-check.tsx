@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 
 import { checkPincode } from "@/lib/actions";
+import { cn } from "@/lib/utils";
 import { SubmitButton, fieldClass } from "./action-form";
 
 function formatEstimatedDelivery(etaDays: number | null): string {
@@ -18,10 +19,10 @@ function formatEstimatedDelivery(etaDays: number | null): string {
   return "Standard delivery available (typically 3–5 business days)";
 }
 
-export function PincodeCheck() {
+export function PincodeCheck({ className }: { className?: string }) {
   const [state, action, pending] = useActionState(checkPincode, { error: null, result: null });
   return (
-    <form action={action} className="grid gap-2 rounded-2xl border p-4">
+    <form action={action} className={cn("grid gap-2", className)}>
       <label htmlFor="pincode" className="text-sm font-semibold">
         Check delivery to your pincode
       </label>
@@ -45,7 +46,9 @@ export function PincodeCheck() {
             <>
               <p className="font-medium text-emerald-700">✓ {formatEstimatedDelivery(state.result.etaDays)}</p>
               <p className="text-xs text-muted-foreground">
-                {state.result.codAvailable ? "Cash on delivery is available." : "Cash on delivery not available (Online payment only)."}
+                {state.result.codAvailable
+                  ? "Cash on delivery is available."
+                  : "Cash on delivery not available (Online payment only)."}
               </p>
             </>
           ) : (

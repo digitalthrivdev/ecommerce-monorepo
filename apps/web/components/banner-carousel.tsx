@@ -18,6 +18,8 @@ export type WebBanner = {
 export interface BannerCarouselProps {
   banners: WebBanner[];
   autoplay?: boolean;
+  /** Edge-to-edge hero without rounded corners (Meesho-style). */
+  fullBleed?: boolean;
 }
 
 function linkHref(link: HomeLink) {
@@ -26,7 +28,7 @@ function linkHref(link: HomeLink) {
   return null;
 }
 
-export function BannerCarousel({ banners, autoplay = true }: BannerCarouselProps) {
+export function BannerCarousel({ banners, autoplay = true, fullBleed = false }: BannerCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -76,7 +78,11 @@ export function BannerCarousel({ banners, autoplay = true }: BannerCarouselProps
 
   return (
     <div
-      className="group relative w-full overflow-hidden rounded-3xl bg-muted shadow-sm ring-1 ring-black/5"
+      className={
+        fullBleed
+          ? "group relative w-full overflow-hidden bg-muted"
+          : "group relative w-full overflow-hidden rounded-xl bg-muted shadow-sm ring-1 ring-black/5"
+      }
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
@@ -90,7 +96,13 @@ export function BannerCarousel({ banners, autoplay = true }: BannerCarouselProps
         {banners.map((banner, index) => {
           const href = linkHref(banner.link);
           const slideContent = (
-            <div className="relative aspect-[2/1] sm:aspect-[2.8/1] max-h-[460px] min-h-[180px] sm:min-h-[260px] w-full shrink-0 overflow-hidden">
+            <div
+              className={
+                fullBleed
+                  ? "relative aspect-[2.2/1] sm:aspect-[3.2/1] max-h-[420px] min-h-[160px] sm:min-h-[280px] w-full shrink-0 overflow-hidden"
+                  : "relative aspect-[2/1] sm:aspect-[2.8/1] max-h-[460px] min-h-[180px] sm:min-h-[260px] w-full shrink-0 overflow-hidden"
+              }
+            >
               {/* eslint-disable-next-line @next/next/no-img-element -- banner images can be on any host */}
               <img
                 src={banner.imageUrl}
